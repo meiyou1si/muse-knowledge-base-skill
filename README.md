@@ -2,6 +2,10 @@
 
 一个给 [Muse](https://muse.ai) 的 skill：装上之后，你的 Muse 会自动为你建一个长期个人知识库。
 
+A Muse skill that builds a long-term personal knowledge base Space for you: every knowledge question you ask is silently summarized, organized by subject and chapter, and stored for review.
+
+![界面截图](docs/screenshot.png)
+
 ## 效果
 
 - 你问知识点，Muse 按固定规则系统化总结、自动归类入库，静默进行不打扰聊天
@@ -11,6 +15,8 @@
 - 碎片问题自动系统化整理，口语化提问转规范书面语言
 - 有参考资料以参考资料为准，没有的查权威资料并标注来源
 - 长期使用，不只服务某次考试，科目可随时新建
+- 入库前查重合并，不产生重复条目；可标记还不熟/已掌握
+- 库是私密的，内容不外传
 
 ## 安装
 
