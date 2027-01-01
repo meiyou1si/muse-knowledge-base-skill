@@ -4,8 +4,6 @@
 
 A Muse skill that builds a long-term personal knowledge base Space for you: every knowledge question you ask is silently summarized, organized by subject and chapter, and stored for review.
 
-![界面截图](docs/screenshot.png)
-
 ## 效果
 
 - 你问知识点，Muse 按固定规则系统化总结、自动归类入库，静默进行不打扰聊天
