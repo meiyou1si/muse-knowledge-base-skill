@@ -29,7 +29,7 @@ Manual installation: place `SKILL.md` at:
 - **Search and filters** — search titles, body text, and examples; filter by ★ / ☆ or entries with examples.
 - **Textbook-style formulas** — lightweight native MathML rendering for fractions, roots, superscripts, and subscripts.
 - **Source-aware notes** — your course materials take priority; otherwise Muse uses authoritative sources and records where the information came from.
-- **No duplicate fragments** — repeated or follow-up questions are merged into the existing entry and rewritten in clear, formal language.
+- **Merge whenever possible** — before saving, Muse checks for an existing entry in the same subject, chapter, and topic and updates it instead of creating a fragment. A new entry is created only for a genuinely separate framework or when merging would make the library harder to search.
 - **Mastery tracking** — mark entries as still unfamiliar or mastered and review weak spots first.
 - **Private by default** — the library is built for the individual user and is not published automatically.
 
@@ -58,7 +58,7 @@ Manual installation: place `SKILL.md` at:
 - 公式使用原生 MathML 教科书排版，不引入大字体包
 - 碎片问题自动系统化整理，口语化提问转规范书面语言
 - 有参考资料以参考资料为准，没有的查权威资料并标注来源
-- 入库前查重合并，不产生重复条目；可标记还不熟/已掌握
+- 入库前查重，能合并尽量合并；只有独立框架或合并后不好检索时才新建条目；可标记还不熟/已掌握
 - 目录中可删除整科，只弹确认、不输入科目名
 - 建库或更新后按实际点击路径自测，再向用户汇报
 
