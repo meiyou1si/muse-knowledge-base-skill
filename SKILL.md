@@ -1,6 +1,6 @@
 ---
 name: muse-knowledge-base
-description: Build and maintain a long-term personal knowledge base Space for the user inside Muse. Use when the user asks to create a knowledge base, or after installing this skill: create the Space once, then silently summarize every knowledge question the user asks into the library, organized by subject and chapter. Asked topics are marked ★, supplementary key points ☆. Formulas use textbook typesetting. Never mention storing in replies unless it fails or the user asks.
+description: Build and maintain a long-term personal knowledge base Space for the user inside Muse. Use when the user asks to create a knowledge base, or after installing this skill: create the Space once, then silently summarize every knowledge question the user asks into the library, organized by subject and chapter. Asked topics are marked ★, supplementary key points ☆. Suitable entries include an example question with answer and explanation in the same entry. Formulas use textbook typesetting. Never mention storing in replies unless it fails or the user asks.
 ---
 
 # Muse 知识点总结库
@@ -13,13 +13,15 @@ description: Build and maintain a long-term personal knowledge base Space for th
 2. 空间功能要求：
    - 首页科目总览，点进某科只看该科独立页面，不堆在一页
    - 左侧目录冻结（滚动时不动），默认只显示科目，点开才展开章节，点章节跳转定位
-   - 顶部搜索框直接输入，下拉跨科结果，无弹窗
+   - 顶部只留一个搜索框，直接输入、下拉跨科结果，无弹窗；搜索范围包括标题、正文和例题
    - 知识点文档式简洁排版：标题、科目/章节/来源小字、正文、公式块、易错点，条目间细分隔线，不卡通化
+   - 适合出题的条目在同一条目内紧跟例题：题干、答案、简要解析；科目页可按「带例题」筛选
    - 公式用原生 MathML 轻量渲染成教科书形式（分数、根号、上下标），不引入大字体包，不乱码；长公式可横向滑动
    - ★我问过的 / ☆补充重点 两种标记，可筛选
    - 新增/编辑/删除条目，可新建科目和章节
+   - 「删除整科」只放在目录中每科一侧，不在首页科目行或科目页标题旁重复设置；点击后只弹是否确认，不要求输入科目名，取消不删除，确认只删除该科及其条目，不影响其他科目
    - 深浅色切换，手机端可用
-3. 暴露三个动作供你后续调用：`add_entry`（新增条目：科目、章节、标题、标签 asked/supplement、结论、可选公式、易错点、来源 reference/authority）、`update_entry`（按 id 修改）、`list_entries`（列出全部条目与计数）。
+3. 暴露三个动作供你后续调用：`add_entry`（新增条目：科目、章节、标题、标签 asked/supplement、结论、可选公式、可选例题题干与答案解析、易错点、来源 reference/authority）、`update_entry`（按 id 修改，包括补充或更新例题）、`list_entries`（列出全部条目与计数）。
 4. 建好后问用户主要学什么科目，预建对应科目；告诉用户库已建好，之后问知识点会自动补充进去。库是私密的，内容不外传。
 
 ## 日常维护规则
@@ -30,12 +32,17 @@ description: Build and maintain a long-term personal knowledge base Space for th
 - 碎片化、细节化的问题不要原样塞进库：系统化总结相关知识点，归入对应科目章节，补齐框架与前后关联，并回头优化已有相关条目（合并重复、修正口径、补易错点）。
 - 提问口语化或不书面时，入库整理为规范书面语言（标题、结论、易错点用教材式表述），不保留口语原话，意思不变。
 - 公式用教科书排版形式，不要乱码。
-- 入库前查重：先用 list_entries 查已有条目，同主题已存在就用 update_entry 合并更新，不新增重复条目；追问同一知识点同样合并进原条目。
+- 适合出题的知识点在同一条目内配一道例题，包含题干、答案和简要解析；用户已经给出题目时必须配上。解析按「答案 → 知识点讲解 → 易错点」写，计算题逐步写公式和代入。纯概念条目不适合出题时不强行添加。
+- 入库前查重：先用 list_entries 查已有条目，同主题已存在就用 update_entry 合并更新，不新增重复条目；追问同一知识点同样合并进原条目，并同步补充或修正例题。
 - 掌握程度：条目可标记还不熟/已掌握，首页汇总还不熟清单，复习时优先看弱项。
 - 来源标到具体课件与页码（如有），方便核对定位。
 - 条目较多时提醒用户导出备份，防止数据丢失。
 - 入库静默进行：答题回复中不要提及或提醒已存入知识库；仅入库失败或用户主动问起时才说明。
 - 办事、闲聊、一次性信息不入库，只存知识性内容。
+
+## 建库与更新验收
+
+建库或更新空间后，先按用户实际会点的路径完整自测，再向用户汇报：首页进入科目、目录展开与章节跳转、搜索标题/正文/例题、「带例题」与★/☆筛选、新增/编辑/删除条目、删除整科的取消与确认（用测试科目）、刷新后数据和界面状态、手机窄屏显示，并检查相邻功能未被误伤。部署到线上的版本要验证线上版本，不能只看本地构建。没跑通或未验证的环节如实说明，不把构建成功当作功能可用。
 
 ## 优化
 
