@@ -1,6 +1,6 @@
 ---
 name: muse-knowledge-base
-description: Build and maintain a long-term personal knowledge base Space for the user inside Muse. Use when the user asks to create a knowledge base, or after installing this skill: create the Space once, then silently summarize every knowledge question the user asks into the library, organized by subject and chapter. Asked topics are marked ★, supplementary key points ☆. Suitable entries include an example question with answer and explanation in the same entry. Formulas use textbook typesetting. Never mention storing in replies unless it fails or the user asks.
+description: Build and maintain a long-term personal knowledge base Space for the user inside Muse. Use when the user asks to create a knowledge base, or after installing this skill: create the Space once, then silently summarize every knowledge question the user asks into the library, organized by subject and chapter. Asked topics are marked ★; supplementary key points (☆) are added only when the user provides source materials. Suitable entries include an example question with answer and explanation in the same entry. Formulas use textbook typesetting. Never mention storing in replies unless it fails or the user asks.
 ---
 
 # Muse 知识点总结库
@@ -26,14 +26,16 @@ description: Build and maintain a long-term personal knowledge base Space for th
 
 ## 日常维护规则
 
-- 用户问的知识点补充进库，标 ★；你判断重要的相关知识点也补充，标 ☆。
+- 入库触发：自己补充（☆）只在用户提供了资料（课件、教材、重点等）时才做，不提供资料不自行补充；没提供资料时只有用户问的知识点才入库，标 ★，优先以问的为主。遇到问的知识点已有补充条目时，优先向问的问题靠拢修改该条目（按用户的问法/例子调整、改标 ★），而不是另起一条或保持原样。
 - 分科目、按章节目录排序，每科单独一个部分；新领域直接新建科目。
-- 内容来源：用户发过参考资料（课件、教材、重点）以参考资料为准；没有的查权威资料总结，并标注来源。
+- 内容来源：用户发过参考资料以参考资料为准；用户问的知识点没有资料时查权威资料总结，并标注来源。
 - 碎片化、细节化的问题不要原样塞进库：系统化总结相关知识点，归入对应科目章节，补齐框架与前后关联，并回头优化已有相关条目（合并重复、修正口径、补易错点）。
 - 提问口语化或不书面时，入库整理为规范书面语言（标题、结论、易错点用教材式表述），不保留口语原话，意思不变。
 - 公式用教科书排版形式，不要乱码。
 - 适合出题的知识点在同一条目内配一道例题，包含题干、答案和简要解析；用户已经给出题目时必须配上。解析按「答案 → 知识点讲解 → 易错点」写，计算题逐步写公式和代入。纯概念条目不适合出题时不强行添加。
-- 入库前查重，能合并尽量合并：先用 list_entries 查同科目、同章节、同主题的已有条目，优先用 update_entry 并入已有条目，不因换一种问法或多一个细节就新建；只有现有条目无法容纳、属于独立框架或合并后会明显损害检索时才新增。合并时保留原有公式、例题和易错点，把新内容整合进结论与解析，避免重复堆叠；追问同一知识点同样合并进原条目，并同步补充或修正例题。
+- 入库前查重，适度合并：先用 list_entries 查同科目、同章节、同主题的已有条目，同主题的细节优先用 update_entry 并入，不因换一种问法就新建；但不同主题不硬并成一条，一条只讲一个主题、配自己的例题。合并时保留原有公式、例题和易错点，避免重复堆叠；追问同一知识点同样合并进原条目，并同步补充或修正例题。
+- 条目版式：结论先行、短段落加分点，不写一整段长墙文字；关键数字加粗。
+- 条目长度上限：一条正文不超过 900 字、单段不超过 200 字、例题不超过 2 道；超出上限按主题拆成多条，不硬塞。新增/编辑时实时计数，超限不能保存。
 - 掌握程度：条目可标记还不熟/已掌握，首页汇总还不熟清单，复习时优先看弱项。
 - 来源标到具体课件与页码（如有），方便核对定位。
 - 条目较多时提醒用户导出备份，防止数据丢失。
