@@ -25,6 +25,7 @@ Manual installation: place `SKILL.md` at:
 - **Automatic study notes** — knowledge questions are summarized and saved without interrupting the conversation.
 - **Subject and chapter organization** — each subject gets its own page; new subjects can be added at any time.
 - **Asked first, supplementary only with materials** — topics you asked about are marked ★ and take priority. Muse adds supplementary points (☆) only when you provide source materials; without materials, only what you ask gets saved. If you ask about a topic that already exists as a supplementary entry, that entry is revised toward your question and re-marked ★.
+- **Formal written language** — colloquial questions are rewritten into formal, textbook-style entries without changing their meaning; the rule text itself is likewise written in formal language.
 - **Worked examples** — suitable entries include an example question, answer, and short explanation in the same entry.
 - **Search and filters** — search titles, body text, and examples; filter by ★ / ☆ or entries with examples.
 - **Textbook-style formulas** — lightweight native MathML rendering for fractions, roots, superscripts, and subscripts.
@@ -51,18 +52,18 @@ Manual installation: place `SKILL.md` at:
 
 ## 中文功能概览
 
-- 问知识点自动总结入库，静默进行，不打扰聊天
-- 分科目、按章节目录排序，每科单独一个页面
-- ★ 我问过的 / ☆ AI 补充重点，两种标记可筛选；补充只在提供资料时做，没提供资料只有问的才入库、优先以问的为主，问到已有补充条目时向问的问题靠拢修改并改标 ★
-- 适合出题的知识点在同一条目内配例题、答案和简要解析
-- 搜索可搜标题、正文和例题，可筛选「带例题」
-- 公式使用原生 MathML 教科书排版，不引入大字体包
-- 碎片问题自动系统化整理，口语化提问转规范书面语言
-- 有参考资料以参考资料为准，没有的查权威资料并标注来源
-- 入库前查重，适度合并：同主题细节并入已有条目，不同主题不硬合并，一条只讲一个主题；可标记还不熟/已掌握
-- 条目结论先行、短段落分点，不写长墙；正文不超过 900 字、单段不超过 200 字、例题不超过 2 道，超限按主题拆分
-- 目录中可删除整科，只弹确认、不输入科目名
-- 建库或更新后按实际点击路径自测，再向用户汇报
+- 知识性问题自动总结入库，静默进行，不打扰正常对话
+- 条目按科目分类、按章节顺序排列，每门科目独立成页
+- 条目设★提问条目与☆补充条目两种标记，并可按标记筛选；补充条目仅在用户提供参考资料时方可入库，未提供资料时仅将提问知识点入库，并以提问内容为优先依据；所问知识点已有补充条目时，应修订该条目使其与提问相契合，并改标为★
+- 知识点适合出题的，在同一条目内配置例题、答案与简要解析
+- 搜索范围包括标题、正文与例题，并可按「带例题」筛选
+- 公式采用原生 MathML 教科书排版，不引入大字体包
+- 碎片化提问作系统化整理；口语化提问改写为规范书面语言，规则文本本身亦须编纂为规范书面语言
+- 内容来源以参考资料为首要依据；无参考资料时检索权威资料总结，并标注来源
+- 入库前查重并适度合并：同主题细节并入既有条目，不同主题不得强行合并，每条条目只阐述一个主题；条目可标记掌握程度
+- 条目版式结论先行，采用短段落与分点表述；正文不超过 900 字、单段不超过 200 字、例题不超过 2 道，超出上限按主题拆分
+- 目录中可删除整科，点击后仅弹出是否确认，不要求输入科目名
+- 建库或更新后，应按实际操作路径完整自测，再向用户汇报
 
 ## Related project
 
